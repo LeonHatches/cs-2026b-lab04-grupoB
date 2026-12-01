@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor U as Humano
+    participant A as Agente (host MCP)
+    participant S as Servidor MCP bibliounsa
+    A->>S: server/discover
+    S-->>A: versiones 2026-07-28 + capacidades
+    A->>S: tools/list
+    S-->>A: 3 herramientas con esquema
+    A->>S: resources/list
+    S-->>A: resultado (resultType=complete)
+    A->>S: resources/templates/list
+    S-->>A: resultado (resultType=complete)
+    A->>S: prompts/list
+    S-->>A: resultado (resultType=complete)
+    A->>S: tools/call prestamos_vencidos
+    S-->>A: resultado (resultType=complete)
+    A->>S: tools/call prestamos_vencidos
+    S--xA: error (isError=true)
