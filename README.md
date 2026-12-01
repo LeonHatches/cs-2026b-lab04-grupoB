@@ -257,3 +257,70 @@ Tabla de métricas de las trazas de los 3 issues.
 | ISSUE-02 · Agente único | 4 | 4 | `ejecutar_pruebas`, `editar_archivo` | 0 | 0 | 1310 |
 | ISSUE-02 · Multiagente | 8 | 8 | `ejecutar_pruebas`, `editar_archivo`, `ver_cambios` | 0 | 0 | 2512 |
 | ISSUE-03 | 10 | 10 | `leer_archivo`, `ejecutar_pruebas`, `editar_archivo`, `ver_cambios` | 0 | 0 | 4405 |
+
+## Servidor MCP (Lab 11)
+
+### Catálogo MCP
+
+El servidor MCP de BiblioUNSA permite acceder a funcionalidades del sistema mediante herramientas, recursos y prompts.
+
+| Primitiva | Nombre | Descripción |
+|---|---|---|
+| Tool | `buscar_libro` | Busca libros según los criterios proporcionados. |
+| Tool | `prestamos_vencidos` | Consulta los préstamos vencidos. |
+| Tool | `crear_reserva` | Crea un nuevo borrador de reserva. Es la única operación de escritura. |
+| Resource | `bibliounsa://reglamento` | Permite consultar el reglamento del sistema. |
+| Resource Template | `bibliounsa://adr/{numero}` | Permite consultar los ADR mediante su número. |
+| Prompt | `aviso_vencimiento` | Proporciona una plantilla para elaborar avisos de vencimiento. |
+
+La herramienta `crear_reserva` crea exclusivamente un borrador nuevo y requiere autorización del host antes de su ejecución.
+
+### Conexión a un host MCP
+
+El servidor utiliza Python y el SDK de MCP. Para preparar el entorno, se deben instalar las dependencias desde el directorio del proyecto:
+
+```bash
+pip install "mcp>=2" pytest radon
+```
+
+La ejecución del servidor se realiza mediante el archivo correspondiente a BiblioUNSA:
+
+```bash
+python servidor_mcp/bibliounsa_mcp.py
+```
+
+Para probar la comunicación mediante el transporte `stdio`, se puede ejecutar el cliente de exploración:
+
+```bash
+python cliente/explorar.py
+```
+
+Este cliente permite comprobar la comunicación con el servidor y utiliza el espía para generar el archivo `trazas/mcp_trafico.jsonl`.
+
+La conexión desde otros hosts compatibles requiere registrar el servidor como un proceso MCP, indicando el intérprete de Python, el directorio de trabajo y la ruta del archivo del servidor. El host debe gestionar los permisos antes de solicitar operaciones de escritura.
+
+### Diagrama de secuencia
+
+El siguiente diagrama representa el flujo general de comunicación entre el usuario, el host MCP, el cliente, el servidor BiblioUNSA y la lógica del dominio.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Humano
+    participant A as Agente (host MCP)
+    participant S as Servidor MCP bibliounsa
+    A->>S: server/discover
+    S-->>A: versiones 2026-07-28 + capacidades
+    A->>S: tools/list
+    S-->>A: 3 herramientas con esquema
+    A->>S: resources/list
+    S-->>A: resultado (resultType=complete)
+    A->>S: resources/templates/list
+    S-->>A: resultado (resultType=complete)
+    A->>S: prompts/list
+    S-->>A: resultado (resultType=complete)
+    A->>S: tools/call prestamos_vencidos
+    S-->>A: resultado (resultType=complete)
+    A->>S: tools/call prestamos_vencidos
+    S--xA: error (isError=true)
+```

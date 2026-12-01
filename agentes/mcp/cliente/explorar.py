@@ -10,7 +10,10 @@ from mcp import Client, StdioServerParameters
 RAIZ = Path(__file__).resolve().parents[1]
 SERVIDOR = StdioServerParameters(
     command=sys.executable,
-    args=["-X", "utf8", str(RAIZ / "servidor_mcp" / "bibliounsa_mcp.py")],
+    args=[
+        str(RAIZ / "cliente" / "espia.py"),
+        str(RAIZ / "servidor_mcp" / "bibliounsa_mcp.py"),
+    ],
 )
 
 
@@ -25,7 +28,10 @@ async def main() -> None:
         print("PLANTILLAS", [str(r.uri_template) for r in plantillas])
         print("PROMPTS", [p.name for p in prompts])
 
-        consulta = await cliente.call_tool("prestamos_vencidos", {"hoy": "2026-11-23"})
+        consulta = await cliente.call_tool(
+            "prestamos_vencidos",
+            {"hoy": "2026-11-23"},
+        )
         print("CONSULTA", json.dumps(consulta.structured_content, ensure_ascii=False))
         error = await cliente.call_tool("prestamos_vencidos", {"hoy": "ayer"})
         print("ERROR", json.dumps({
