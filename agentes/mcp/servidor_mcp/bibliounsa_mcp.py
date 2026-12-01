@@ -61,7 +61,7 @@ def reglamento()->str:
 @mcp.resource('bibliounsa://adr/{numero}',title='Decisión arquitectónica',mime_type='text/markdown')
 def adr(numero:str)->str:
     if not re.fullmatch(r'[0-9]{3}',numero):raise ResourceError('Use un identificador de tres dígitos, por ejemplo 001')
-    archivos=list((RAIZ/'docs/adr').glob(f'{numero}-*.md'))
+    archivos = list((RAIZ.parent.parent / 'docs/architecture/adr').glob(f'{numero}-*.md'))
     if len(archivos)!=1:raise ResourceError('ADR no disponible para este número')
     return archivos[0].read_text(encoding='utf8')
 
