@@ -1,0 +1,17 @@
+Lab 12 de BiblioUNSA · Verificación de HU-12B
+Fecha: 05/12/2026
+Python 3.12.14
+pytest 9.2.0, pytest-cov 7.1.0, ruff 0.17.6, bandit 1.9.4, radon 6.0.1
+
+Ejecución desde lab12
+> python calidad/verificar.py
+
+APROBADA dependencias aprobadas
+APROBADA pytest y cobertura >=85%
+TOTAL                       33      0   100%
+18 passed in 0.23s
+APROBADA arquitectura del dominio
+APROBADA Ruff
+APROBADA Bandit
+APROBADA Radon (máximo B)
+Sin funciones de complejidad C o superior.
