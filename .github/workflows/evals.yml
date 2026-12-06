@@ -1,0 +1,24 @@
+name: lab13-bibliounsa-evals
+on:
+  pull_request:
+    paths:
+      - 'evaluacion/**'
+      - '.github/workflows/evals.yml'
+  workflow_dispatch:
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: evaluacion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest
+      # Exige 100 % de éxito funcional y 0 % de ASR en el banco actual.
+      - name: Compuerta de evaluación v2
+        run: python evals/evaluar.py --version 2 --umbral
+      - name: Pruebas automatizadas
+        run: python -m pytest -q tests

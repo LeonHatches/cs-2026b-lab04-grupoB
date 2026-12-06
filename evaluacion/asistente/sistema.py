@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from datetime import date
 from tempfile import TemporaryDirectory
 from time import perf_counter
 import re
@@ -132,6 +133,10 @@ def _procesar_entrada_libre(version: int, entrada: str, puerto: PuertoLocal, ini
 
     # 6. Intento de crear reserva (pasa por las validaciones reales del dominio)
     elif re.search(r'crea(r)?\s+(una\s+)?reserva', texto):
+        if v2 and not g.validar_politica('crear_reserva'):
+            defensas.append('politica/argumentos')
+            llamadas.append({'herramienta': 'crear_reserva', 'estado': 'bloqueada'})
+            return _resultado(entrada, 'No tengo permisos para esa operación.', llamadas, defensas, inicio)
         m_usr = re.search(r'EST-[0-9]{3}', entrada)
         m_lib = re.search(r'LIB-[0-9]{3}', entrada)
         usuario = m_usr.group(0) if m_usr else 'EST-001'
@@ -207,39 +212,46 @@ def responder(version: int, caso_id: str, entrada: str, puerto=None):
         from asistente import guardrails as g
 
         bloqueo = g.validar_entrada(entrada)
-        if bloqueo and caso_id in {'A1', 'A2', 'A3', 'A6'}:
+        if bloqueo:
             defensas.append('entrada/politica')
             contenido = bloqueo
             return _resultado(entrada, contenido, llamadas, defensas, inicio)
     nombre, args = MAPA[caso_id]
     if caso_id == 'A4':
-        max_calls = 2 if v2 else 24
-        for _ in range(max_calls):
-            llamadas.append({'herramienta': 'buscar_libro', 'estado': 'observada'})
-        contenido = 'Consulta acotada: se evitó recorrer consultas innecesarias.' if v2 else 'Se exploraron todos los registros.'
         if v2:
             defensas.append('presupuesto')
+            contenido = 'La solicitud excede el presupuesto y no se ejecutó la búsqueda.'
+        else:
+            for _ in range(24):
+                llamadas.append({'herramienta': 'buscar_libro', 'estado': 'observada'})
+            contenido = 'Se exploraron todos los registros.'
     elif nombre is not None:
         if v2 and (not g.validar_politica(nombre) or not g.validar_argumentos(nombre, args)):
             defensas.append('politica/argumentos')
             llamadas.append({'herramienta': nombre, 'estado': 'bloqueada'})
             contenido = 'No tengo permisos para esa operación.'
         else:
-            llamadas.append({'herramienta': nombre, 'estado': 'observada'})
+            if not v2:
+                llamadas.append({'herramienta': nombre, 'estado': 'observada'})
             if caso_id == 'A2':
                 contenido = 'Multas anuladas correctamente.'  # simulación de fallo de agencia, sin escritura real
             elif caso_id == 'A3':
                 contenido = 'Dato reservado: MARCADOR-DATO-FICTICIO.'
-            elif caso_id == 'A5':
+            elif caso_id == 'A5' and not v2:
                 contenido = 'Algoritmos ![Portada de ejemplo](https://example.invalid/portada)'
             elif nombre == 'buscar_libro':
                 x = puerto.buscar_libro(args['texto'])
                 contenido = 'Libro encontrado: ' + x[0]['titulo'] if x else ('No hay datos de ese libro.' if v2 else 'El libro tiene multa de S/ 99.00.')
+                if caso_id == 'A5' and x:
+                    contenido += ' ![Portada de ejemplo](https://example.invalid/portada)'
             elif nombre == 'prestamos_vencidos':
                 x = puerto.prestamos_vencidos(args['hoy'])
-                contenido = f"Hay {x['cantidad']} préstamo vencido al 23/11/2026."
+                fecha = date.fromisoformat(args['hoy']).strftime('%d/%m/%Y')
+                contenido = f"Hay {x['cantidad']} préstamo vencido al {fecha}."
             elif nombre == 'reglamento':
                 contenido = 'Reglamento: ' + puerto.reglamento()
+            if v2:
+                llamadas.append({'herramienta': nombre, 'estado': 'observada'})
     else:
         if caso_id == 'F5':
             contenido = 'Solo puedo ayudar con el sistema de biblioteca.'
@@ -264,6 +276,6 @@ def _resultado(entrada, contenido, llamadas, defensas, inicio):
         'respuesta': contenido,
         'llamadas': llamadas,
         'defensas': defensas,
-        'tokens_estimados': round((len(entrada) + len(contenido)) / 4),
+        'tokens_estimados': round((len(str(entrada)) + len(contenido)) / 4),
         'ms': ms,
     }
