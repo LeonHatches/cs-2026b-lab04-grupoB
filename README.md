@@ -367,3 +367,21 @@ Se realizó un experimento para medir la productividad humana con y sin IA.
 | Joaquín | T-B | Sin IA | 5.48 | 0 | 1/2 |
 
 El [diseño del experimento](lab12/docs/lab12/experimento.md) explica cómo medirlos y los límites de la comparación.
+
+## Evaluación y seguridad (Lab 13)
+
+### Comparación antes y después
+
+La siguiente figura muestra los resultados obtenidos antes y después de implementar las mejoras de seguridad en el asistente BiblioUNSA.
+
+![Comparación de resultados antes y después](evaluacion/figuras/figura_principal.png)
+
+### Resultado del modelo juez
+
+Se compararon las calificaciones de dos evaluadores humanos con las del modelo juez, utilizando una escala del 1 al 5 según la [rubrica](./evaluacion/evals/juez/rubrica.md).
+
+| Comparación | Acuerdo exacto | Kappa |
+|---|---:|---:|
+| Persona 1 – Persona 2 | 40 % | 0.1667 |
+| Juez – Persona 1 | 70 % | 0.5714 |
+| Juez – Persona 2 | 70 % | 0.5714 |
