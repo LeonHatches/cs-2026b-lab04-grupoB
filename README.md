@@ -357,13 +357,13 @@ flowchart TD
 
 Se realizó un experimento para medir la productividad humana con y sin IA.
 
-| Participante | Tarea | Condición | Tiempo (min) | Iteraciones IA | Compuertas (a/b) | Defectos confirmados | Comprensión (0–3) | Evidencia |
-|---|---|---|---:|---:|---:|---:|---:|---|
-| León | T-A | Con IA | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| León | T-B | Sin IA | Pendiente | 0 | Pendiente | Pendiente | Pendiente | Pendiente |
-| Romina | T-A | Sin IA | Pendiente | 0 | Pendiente | Pendiente | Pendiente | Pendiente |
-| Romina | T-B | Con IA | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| Joaquín | T-A | Con IA | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| Joaquín | T-B | Sin IA | Pendiente | 0 | Pendiente | Pendiente | Pendiente | Pendiente |
+| Participante | Tarea | Condición | Tiempo (min) | Iteraciones IA | Compuertas (a/b) |
+|---|---|---|---|---|---|
+| León | T-A | Con IA | 0.37 | 1 | 2/2 |
+| León | T-B | Sin IA | 11.96 | 0 | 2/2 |
+| Romina | T-A | Sin IA | 5.43 | 0 | 1/2 |
+| Romina | T-B | Con IA | 2.62 | 1 | 2/2 |
+| Joaquín | T-A | Con IA | 2.38 | 1 | 2/2 |
+| Joaquín | T-B | Sin IA | 5.48 | 0 | 1/2 |
 
-El [registro E6](lab12/calidad/experimento.csv) conserva estos campos para facilitar la actualización de la tabla. El [diseño del experimento](lab12/docs/lab12/experimento.md) explica cómo medirlos y los límites de la comparación.
+El [diseño del experimento](lab12/docs/lab12/experimento.md) explica cómo medirlos y los límites de la comparación.
