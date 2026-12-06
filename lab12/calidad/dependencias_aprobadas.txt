@@ -1,0 +1,6 @@
+# Permitidas para desarrollo y análisis, no son dependencias de ejecución de la HU
+pytest
+pytest-cov
+ruff
+bandit
+radon

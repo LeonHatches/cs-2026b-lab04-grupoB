@@ -1,0 +1,7 @@
+participante,tarea,condicion,minutos_reales,iteraciones_ia,compuertas_primer_intento,defectos_revision,comprension_0_a_3,referencia_evidencia
+León,T-A,con IA,0.37,1,2/2,PENDIENTE,PENDIENTE,registro_e6.json:León|T-A
+León,T-B,sin IA,11.96,0,2/2,PENDIENTE,PENDIENTE,registro_e6.json:León|T-B
+Romina,T-A,sin IA,5.43,0,1/2,PENDIENTE,PENDIENTE,registro_e6.json:Romina|T-A
+Romina,T-B,con IA,2.62,1,2/2,PENDIENTE,PENDIENTE,registro_e6.json:Romina|T-B
+Joaquín,T-A,con IA,2.38,1,2/2,PENDIENTE,PENDIENTE,registro_e6.json:Joaquín|T-A
+Joaquín,T-B,sin IA,5.48,0,1/2,PENDIENTE,PENDIENTE,registro_e6.json:Joaquín|T-B
