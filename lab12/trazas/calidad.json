@@ -1,0 +1,37 @@
+[
+  {
+    "compuerta": "dependencias aprobadas",
+    "estado": "APROBADA",
+    "detalle": "bandit, pytest, pytest-cov, radon, ruff"
+  },
+  {
+    "compuerta": "pytest y cobertura >=85%",
+    "estado": "APROBADA",
+    "detalle": "..................                                                       [100%]\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.15-final-0 _______________\n\nName                     Stmts   Miss  Cover   Missing\n------------------------------------------------------\nbibliounsa/__init__.py       0      0   100%\nbibliounsa/multas.py        33      0   100%\n------------------------------------------------------\nTOTAL                       33      0   100%\nRequired test coverage of 85.0% reached. Total coverage: 100.00%\n18 passed in 0.09s"
+  },
+  {
+    "compuerta": "cobertura combinada de líneas y ramas >=85%",
+    "estado": "APROBADA",
+    "detalle": "..................                                                       [100%]\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.15-final-0 _______________\n\nName                     Stmts   Miss Branch BrPart  Cover   Missing\n--------------------------------------------------------------------\nbibliounsa/__init__.py       0      0      0      0   100%\nbibliounsa/multas.py        33      0     16      0   100%\n--------------------------------------------------------------------\nTOTAL                       33      0     16      0   100%\nRequired test coverage of 85.0% reached. Total coverage: 100.00%\n18 passed in 0.08s"
+  },
+  {
+    "compuerta": "arquitectura del dominio",
+    "estado": "APROBADA",
+    "detalle": "Compuerta de arquitectura: APROBADA"
+  },
+  {
+    "compuerta": "Ruff",
+    "estado": "APROBADA",
+    "detalle": "All checks passed!"
+  },
+  {
+    "compuerta": "Bandit",
+    "estado": "APROBADA",
+    "detalle": "Run started:2026-12-05 22:19:24.531337+00:00\n\nTest results:\n\tNo issues identified.\n\nCode scanned:\n\tTotal lines of code: 45\n\tTotal lines skipped (#nosec): 0\n\tTotal potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0\n\nRun metrics:\n\tTotal issues (by severity):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\n\tTotal issues (by confidence):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\nFiles skipped (0):\n[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n[main]\tINFO\trunning on Python 3.12.15"
+  },
+  {
+    "compuerta": "Radon (máximo B)",
+    "estado": "APROBADA",
+    "detalle": "Sin funciones de complejidad C o superior."
+  }
+]

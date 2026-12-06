@@ -324,3 +324,46 @@ sequenceDiagram
     A->>S: tools/call prestamos_vencidos
     S--xA: error (isError=true)
 ```
+
+## Desarrollo asistido por IA (Lab 12)
+
+### Flujo seguido para HU-12B
+
+La historia implementa el cálculo de multas por atraso en el módulo aislado `bibliounsa.multas`, respetando el límite del componente Multas del monolito modular. Se trabajó con desarrollo guiado por pruebas: primero se definieron escenarios verificables y pruebas que fallaban; después se implementaron los días cobrables, la exclusión de domingos, feriados explícitos, tarifa `Decimal`, devoluciones y validaciones. En cada tarea se guardó evidencia del estado rojo antes del cambio y del resultado posterior. La tarifa se valida como finita y no negativa, y el cálculo no accede a persistencia ni a servicios externos.
+
+### Compuertas de calidad
+
+```mermaid
+flowchart TD
+    A[HU-12B y criterios verificables] --> B[Pruebas primero: registrar fallos]
+    B --> C[Implementación incremental]
+    C --> D{Verificación local}
+    D --> G1[Dependencias aprobadas]
+    D --> G2[Pytest y cobertura >= 85%]
+    D --> G3[Arquitectura del dominio]
+    D --> G4[Ruff]
+    D --> G5[Bandit]
+    D --> G6[Radon: complejidad máxima B]
+    G1 --> H{Seis compuertas aprobadas}
+    G2 --> H
+    G3 --> H
+    G4 --> H
+    G5 --> H
+    G6 --> H
+    H --> I[Revisión humana y CI registradas por separado]
+```
+
+### Resultado del experimento
+
+Se realizó un experimento para medir la productividad humana con y sin IA.
+
+| Participante | Tarea | Condición | Tiempo (min) | Iteraciones IA | Compuertas (a/b) |
+|---|---|---|---|---|---|
+| León | T-A | Con IA | 0.37 | 1 | 2/2 |
+| León | T-B | Sin IA | 11.96 | 0 | 2/2 |
+| Romina | T-A | Sin IA | 5.43 | 0 | 1/2 |
+| Romina | T-B | Con IA | 2.62 | 1 | 2/2 |
+| Joaquín | T-A | Con IA | 2.38 | 1 | 2/2 |
+| Joaquín | T-B | Sin IA | 5.48 | 0 | 1/2 |
+
+El [diseño del experimento](lab12/docs/lab12/experimento.md) explica cómo medirlos y los límites de la comparación.

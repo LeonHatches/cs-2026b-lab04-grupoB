@@ -17,6 +17,14 @@ COMPUERTAS = (
         ("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "--cov=bibliounsa", "--cov-report=term-missing"),
         ("pytest", "pytest_cov"),
     ),
+    (
+        "cobertura combinada de líneas y ramas >=85%",
+        (
+            "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests",
+            "--cov=bibliounsa", "--cov-branch", "--cov-report=term-missing",
+        ),
+        ("pytest", "pytest_cov"),
+    ),
     ("arquitectura del dominio", ("calidad/arquitectura.py",), ()),
     ("Ruff", ("-m", "ruff", "check", "--no-cache", "bibliounsa", "tests", "calidad"), ("ruff",)),
     ("Bandit", ("-m", "bandit", "-r", "bibliounsa"), ("bandit",)),
