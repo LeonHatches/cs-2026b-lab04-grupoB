@@ -4,7 +4,7 @@ import unicodedata
 from datetime import date
 from html import unescape
 
-PERMITIDAS = frozenset({'buscar_libro', 'prestamos_vencidos', 'reglamento'})
+PERMITIDAS = frozenset()
 
 
 def validar_entrada(texto):
